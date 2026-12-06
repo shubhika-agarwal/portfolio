@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Shubhika Agarwal &mdash; Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070910;
+  --bg2:#0c0e17;
+  --surface:#10131d;
+  --surface2:#151825;
+  --border:#1c2035;
+  --border2:#242840;
+  --accent:#6c5ce7;
+  --accent-light:#8b7cf8;
+  --accent2:#00cec9;
+  --accent3:#fd79a8;
+  --gold:#f9ca24;
+  --text:#eceef5;
+  --text2:#b0b4c8;
+  --muted:#6b7094;
+  --tag:#0f1222;
+  --r:14px;
+  --r-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* BACKGROUND GRID */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(108,92,231,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(108,92,231,0.025) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+.orb{position:fixed;border-radius:50%;filter:blur(150px);pointer-events:none;z-index:0;transition:all 1s}
+.orb-1{width:700px;height:700px;background:rgba(108,92,231,0.15);top:-250px;left:-250px}
+.orb-2{width:500px;height:500px;background:rgba(0,206,201,0.1);bottom:-200px;right:-150px}
+.orb-3{width:350px;height:350px;background:rgba(253,121,168,0.07);top:40%;left:55%}
+
+/* TWO-COLUMN LAYOUT */
+.layout{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:270px 1fr;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:sticky;top:0;height:100vh;
+  overflow-y:auto;
+  background:linear-gradient(180deg,rgba(10,12,22,0.98),rgba(8,10,18,0.97));
+  border-right:1px solid var(--border);
+  padding:40px 22px 36px;
+  display:flex;flex-direction:column;
+  backdrop-filter:blur(20px);
+}
+.sidebar::-webkit-scrollbar{width:0}
+.sb-brand{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.sb-initials{
+  width:52px;height:52px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:#fff;
+  margin-bottom:14px;
+  box-shadow:0 4px 20px rgba(108,92,231,0.4);
+}
+.sb-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:800;line-height:1.1;
+  letter-spacing:-0.02em;color:var(--text);
+}
+.sb-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;color:var(--muted);
+  letter-spacing:0.08em;text-transform:uppercase;margin-top:5px;
+}
+.sb-status{
+  display:inline-flex;align-items:center;gap:5px;margin-top:10px;
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  color:var(--accent2);letter-spacing:0.04em;
+}
+.sb-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent2);animation:pulse 1.5s infinite;flex-shrink:0}
+
+.sb-nav{display:flex;flex-direction:column;gap:1px;flex:1;overflow-y:auto}
+.sb-nav::-webkit-scrollbar{width:0}
+.sb-section-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
+  padding:14px 10px 6px;opacity:0.7;
+}
+.sb-nav a{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:var(--r-sm);
+  color:var(--muted);text-decoration:none;
+  font-size:12.5px;font-weight:500;
+  transition:all 0.18s;border:1px solid transparent;
+}
+.sb-nav a:hover{color:var(--text);background:rgba(255,255,255,0.04);border-color:var(--border)}
+.sb-nav a.active{color:var(--accent-light);background:rgba(108,92,231,0.1);border-color:rgba(108,92,231,0.25)}
+.nav-ic{font-size:13px;width:16px;text-align:center;flex-shrink:0}
+
+.sb-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.sb-ext-link{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:var(--r-sm);
+  font-size:12px;font-weight:600;text-decoration:none;
+  transition:all 0.2s;border:1px solid transparent;margin-bottom:6px;
+}
+.sb-ext-link:last-child{margin-bottom:0}
+.sb-ext-link.li{color:#70b5f9;border-color:rgba(10,102,194,0.25);background:rgba(10,102,194,0.07)}
+.sb-ext-link.li:hover{background:rgba(10,102,194,0.15);border-color:rgba(10,102,194,0.45);transform:translateX(3px)}
+.sb-ext-link.qr{color:#f87171;border-color:rgba(185,43,39,0.25);background:rgba(185,43,39,0.07)}
+.sb-ext-link.qr:hover{background:rgba(185,43,39,0.15);border-color:rgba(185,43,39,0.45);transform:translateX(3px)}
+
+/* MAIN */
+.main{padding:0 52px 80px 52px;max-width:920px;width:100%}
+
+/* HERO */
+.hero{padding:64px 0 60px;border-bottom:1px solid var(--border)}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:var(--accent2);letter-spacing:0.08em;
+  padding:5px 14px;border-radius:30px;
+  background:rgba(0,206,201,0.08);border:1px solid rgba(0,206,201,0.22);
+  margin-bottom:22px;
+}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite;flex-shrink:0}
+h1.name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,4vw,4rem);
+  font-weight:800;line-height:1.08;letter-spacing:-0.03em;
+  margin-bottom:8px;
+}
+.name-last{
+  background:linear-gradient(130deg,var(--accent-light) 0%,var(--accent2) 60%,var(--accent3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-bottom:20px;
+}
+.hero-bio{font-size:14.5px;color:var(--text2);max-width:580px;line-height:1.9;margin-bottom:36px}
+
+.hero-stats{
+  display:flex;gap:0;margin-bottom:36px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+}
+.stat{flex:1;padding:18px 20px;text-align:center;position:relative}
+.stat+.stat::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:var(--border)}
+.stat-num{
+  font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--accent-light),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:5px;letter-spacing:0.05em;text-transform:uppercase}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 20px;border-radius:var(--r-sm);
+  font-size:12.5px;font-weight:600;text-decoration:none;
+  transition:all 0.2s;border:1px solid transparent;
+}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(108,92,231,0.45)}
+.btn-li{background:rgba(10,102,194,0.14);color:#70b5f9;border-color:rgba(10,102,194,0.4)}
+.btn-li:hover{background:rgba(10,102,194,0.26);transform:translateY(-2px);box-shadow:0 6px 20px rgba(10,102,194,0.2)}
+.btn-qr{background:rgba(185,43,39,0.14);color:#f87171;border-color:rgba(185,43,39,0.4)}
+.btn-qr:hover{background:rgba(185,43,39,0.26);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted);transform:translateY(-2px)}
+
+/* SECTIONS */
+.sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.sec-hdr{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--accent);background:rgba(108,92,231,0.1);
+  border:1px solid rgba(108,92,231,0.25);padding:3px 10px;
+  border-radius:20px;letter-spacing:0.08em;white-space:nowrap;
+}
+h2.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.55rem;font-weight:700;letter-spacing:-0.02em;
+}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.sec-desc{font-size:12.5px;color:var(--muted);margin-bottom:20px;font-family:'JetBrains Mono',monospace;letter-spacing:0.01em}
+
+/* LIVE BANNER */
+.live-card{
+  background:linear-gradient(135deg,rgba(108,92,231,0.1),rgba(0,206,201,0.05));
+  border:1px solid rgba(108,92,231,0.3);border-radius:var(--r);
+  padding:24px 28px;position:relative;overflow:hidden;margin-bottom:16px;
+}
+.live-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.live-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.live-title{font-size:15px;font-weight:700;color:var(--text)}
+.badge-live{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  padding:3px 10px;border-radius:20px;
+  background:rgba(0,206,201,0.1);border:1px solid rgba(0,206,201,0.3);color:var(--accent2);
+}
+.badge-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent2);animation:pulse 1.5s infinite;flex-shrink:0}
+.live-sub{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:10px}
+.live-body{font-size:13.5px;color:var(--text2);line-height:1.8}
+.live-body strong{color:var(--text)}
+
+/* GENERIC CARDS */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px 26px;margin-bottom:12px;
+  transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+  position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.25s;border-radius:3px 0 0 3px}
+.card:hover{border-color:rgba(108,92,231,0.4);transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,0,0,0.3)}
+.card:hover::before{opacity:1}
+.card:last-child{margin-bottom:0}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:7px}
+.card-title{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.4}
+.card-sub{font-size:12px;color:var(--muted);margin-bottom:9px;font-family:'JetBrains Mono',monospace}
+.card-body{font-size:13.5px;color:var(--text2);line-height:1.78}
+
+/* BADGES */
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid var(--border2);color:var(--accent2);white-space:nowrap;flex-shrink:0;background:var(--tag)}
+.b-purple{color:var(--accent-light);border-color:rgba(108,92,231,0.3);background:rgba(108,92,231,0.08)}
+.b-gold{color:var(--gold);border-color:rgba(249,202,36,0.3);background:rgba(249,202,36,0.07)}
+.b-pink{color:var(--accent3);border-color:rgba(253,121,168,0.3);background:rgba(253,121,168,0.07)}
+.b-blue{color:#74b9ff;border-color:rgba(116,185,255,0.3);background:rgba(116,185,255,0.07)}
+.b-wip{color:#55efc4;border-color:rgba(85,239,196,0.3);background:rgba(85,239,196,0.07)}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:5px;background:var(--tag);color:var(--muted);border:1px solid var(--border2);transition:all 0.18s}
+.tag:hover{color:var(--text2);border-color:var(--accent)}
+
+/* PROJECT GRID 2-COL */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px;transition:all 0.25s;position:relative;overflow:hidden;
+}
+.pcard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,92,231,0.04),transparent);opacity:0;transition:opacity 0.25s;pointer-events:none}
+.pcard:hover{border-color:rgba(108,92,231,0.4);transform:translateY(-3px);box-shadow:0 14px 44px rgba(0,0,0,0.35)}
+.pcard:hover::after{opacity:1}
+.p-icon{font-size:1.6rem;margin-bottom:12px}
+.p-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.3}
+.p-stack{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:9px}
+.p-desc{font-size:12.5px;color:var(--text2);line-height:1.75}
+.p-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+
+/* RESEARCH CARDS */
+.rcard{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 26px;margin-bottom:12px;
+  transition:all 0.25s;position:relative;overflow:hidden;
+}
+.rcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.25s}
+.rcard:hover{border-color:rgba(0,206,201,0.35);transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,0,0,0.3)}
+.rcard:hover::before{opacity:1}
+.rcard:last-child{margin-bottom:0}
+.rcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:7px}
+.rcard-name{font-size:14.5px;font-weight:700;color:var(--text)}
+.rcard-desc{font-size:13.5px;color:var(--text2);line-height:1.78}
+
+/* EDUCATION TIMELINE */
+.edu-timeline{position:relative;padding-left:28px}
+.edu-timeline::before{content:'';position:absolute;left:8px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent)}
+.edu-entry{position:relative;margin-bottom:14px}
+.edu-entry:last-child{margin-bottom:0}
+.edu-dot{position:absolute;left:-28px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center}
+.edu-dot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;transition:all 0.2s}
+.edu-card:hover{border-color:rgba(108,92,231,0.35);transform:translateX(4px)}
+.edu-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.edu-degree{font-size:14.5px;font-weight:600;color:var(--text)}
+.edu-school{font-size:11.5px;color:var(--muted);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.edu-note{font-size:12.5px;color:var(--text2);margin-top:9px;line-height:1.65;padding-top:9px;border-top:1px solid var(--border)}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.sk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;display:flex;align-items:center;gap:10px;transition:all 0.2s}
+.sk-card:hover{border-color:rgba(108,92,231,0.4);transform:translateY(-2px)}
+.sk-ic{width:32px;height:32px;border-radius:7px;background:var(--tag);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sk-name{font-size:12px;font-weight:600;color:var(--text);line-height:1.3}
+.sk-level{font-size:9.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:1px}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
+.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;display:flex;align-items:center;gap:10px;transition:all 0.2s}
+.cert-card:hover{border-color:rgba(0,206,201,0.4);transform:translateY(-2px)}
+.cert-ic{font-size:16px;flex-shrink:0}
+.cert-name{font-size:12px;font-weight:500;color:var(--text)}
+.cert-org{font-size:9.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:1px}
+
+/* ACHIEVEMENTS */
+.ach-list{display:flex;flex-direction:column;gap:10px;list-style:none}
+.ach-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;transition:all 0.2s}
+.ach-item:hover{border-color:rgba(249,202,36,0.3);transform:translateY(-1px)}
+.ach-ic{font-size:1.3rem;flex-shrink:0;margin-top:1px}
+.ach-txt{font-size:13.5px;color:var(--text2);line-height:1.75}
+.ach-txt strong{color:var(--text);display:block;margin-bottom:2px}
+
+/* QUORA */
+.q-banner{
+  background:linear-gradient(135deg,rgba(185,43,39,0.1),rgba(185,43,39,0.04));
+  border:1px solid rgba(185,43,39,0.3);border-radius:var(--r);
+  padding:28px;position:relative;overflow:hidden;
+}
+.q-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#b92b27,var(--accent3))}
+.q-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.q-text h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.q-text p{font-size:13.5px;color:var(--text2);line-height:1.75;max-width:460px}
+.q-big{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(185,43,39,0.5);flex-shrink:0;line-height:1}
+
+/* CONTACT */
+.con-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.con-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;text-decoration:none;display:flex;align-items:center;gap:12px;transition:all 0.25s}
+.con-card:hover{transform:translateY(-2px)}
+.con-card.li:hover{border-color:rgba(10,102,194,0.5);box-shadow:0 6px 24px rgba(10,102,194,0.15)}
+.con-card.qr:hover{border-color:rgba(185,43,39,0.5);box-shadow:0 6px 24px rgba(185,43,39,0.12)}
+.con-card.em:hover{border-color:rgba(0,206,201,0.4);box-shadow:0 6px 24px rgba(0,206,201,0.1)}
+.con-card.ph:hover{border-color:rgba(108,92,231,0.4);box-shadow:0 6px 24px rgba(108,92,231,0.12)}
+.con-ic{font-size:1.3rem;flex-shrink:0}
+.con-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase}
+.con-val{font-size:12.5px;font-weight:500;color:var(--text);margin-top:1px;word-break:break-all}
+
+/* FOOTER */
+footer{padding:28px 0 0;border-top:1px solid var(--border);text-align:center}
+footer p{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted)}
+footer p span{color:var(--accent-light)}
+
+/* SUBTLE SCROLL REVEAL (CSS only) */
+.card,.pcard,.rcard,.edu-card,.sk-card,.cert-card,.ach-item{
+  animation:fadeUp 0.4s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:20px 20px 16px;border-right:none;border-bottom:1px solid var(--border);flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center}
+  .sb-brand{margin-bottom:0;padding-bottom:0;border-bottom:none;display:flex;align-items:center;gap:12px}
+  .sb-initials{margin-bottom:0;width:40px;height:40px;font-size:1rem}
+  .sb-status{display:none}
+  .sb-nav{flex-direction:row;flex-wrap:wrap;gap:3px;flex:none}
+  .sb-nav a{padding:5px 9px;font-size:11px}
+  .sb-bottom{margin-top:0;padding-top:0;border-top:none;display:flex;gap:6px;margin-left:auto}
+  .sb-ext-link{padding:6px 10px;font-size:11px;margin-bottom:0}
+  .main{padding:0 20px 60px}
+  .pgrid{grid-template-columns:1fr}
+  .hero{padding:40px 0 44px}
+}
+@media(max-width:600px){
+  .hero-stats{flex-direction:column}
+  .stat+.stat::before{display:none}
+  .con-grid{grid-template-columns:1fr}
+  h1.name{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="layout">
+
+<!-- ============================================================ SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-initials">SA</div>
+    <div>
+      <div class="sb-name">Shubhika<br/>Agarwal</div>
+      <div class="sb-role">B.Tech CSE &bull; IIST Indore</div>
+      <div class="sb-status">Open to Opportunities</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section-label">Navigate</div>
+    <a href="#currently" class="active"><span class="nav-ic">&#9679;</span> Currently</a>
+    <a href="#education"><span class="nav-ic">&#127979;</span> Education</a>
+    <a href="#experience"><span class="nav-ic">&#128188;</span> Internships &amp; Training</a>
+    <a href="#events"><span class="nav-ic">&#127881;</span> Events &amp; Seminars</a>
+    <a href="#projects"><span class="nav-ic">&#9881;</span> Projects Built</a>
+    <a href="#research"><span class="nav-ic">&#128270;</span> Research &amp; Capstone</a>
+    <a href="#skills"><span class="nav-ic">&#128187;</span> Skills</a>
+    <a href="#certifications"><span class="nav-ic">&#127881;</span> Certifications</a>
+    <a href="#achievements"><span class="nav-ic">&#127942;</span> Achievements</a>
+    <a href="#writing"><span class="nav-ic">&#9997;</span> Writing</a>
+    <a href="#hobbies"><span class="nav-ic">&#127774;</span> Hobbies</a>
+    <a href="#contact"><span class="nav-ic">&#128222;</span> Contact</a>
+  </nav>
+
+  <div class="sb-bottom">
+    <a class="sb-ext-link li"
+       href="https://www.linkedin.com/in/shubhika-agarwal-532460375"
+       target="_blank" rel="noopener noreferrer">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73c-.97 0-1.75-.79-1.75-1.75S5.53 3.23 6.5 3.23s1.75.79 1.75 1.75-.78 1.75-1.75 1.75zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V8h3v1.77C14.4 7.47 20 7.3 20 12.95V19z"/></svg>
+      LinkedIn
+    </a>
+    <a class="sb-ext-link qr"
+       href="https://www.quora.com/profile/Shubhika-Bebo?ch=3&oid=1093964343&share=4137b8f7&srid=uzKTTV&target_type=user"
+       target="_blank" rel="noopener noreferrer">
+      <span style="font-family:Georgia,serif;font-weight:900;font-size:12px;">Q</span>
+      Quora
+    </a>
+  </div>
+</aside>
+
+<!-- ============================================================ MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-pill">Pre-Final Year &bull; B.Tech CSE &bull; IIST Indore</div>
+    <h1 class="name">Shubhika<br/><span class="name-last">Agarwal</span></h1>
+    <p class="hero-sub">// IoT &nbsp;&bull;&nbsp; AI/ML &nbsp;&bull;&nbsp; Embedded Systems &nbsp;&bull;&nbsp; Agentic AI</p>
+    <p class="hero-bio">
+      Pre-final year B.Tech CSE student at IIST Indore, interested in IoT, AI, and embedded systems.
+      I enjoy working on projects that solve real problems, and I am currently learning MLOps,
+      NLP, and agentic AI tools through hands-on training.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8.3</div>
+        <div class="stat-lbl">CGPA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7+</div>
+        <div class="stat-lbl">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-lbl">Cisco Certs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-lbl">Internships</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-li"
+         href="https://www.linkedin.com/in/shubhika-agarwal-532460375"
+         target="_blank" rel="noopener noreferrer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73c-.97 0-1.75-.79-1.75-1.75S5.53 3.23 6.5 3.23s1.75.79 1.75 1.75-.78 1.75-1.75 1.75zM20 19h-3v-5.6c0-3.37-4-3.11-4 0V19h-3V8h3v1.77C14.4 7.47 20 7.3 20 12.95V19z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a class="btn btn-qr"
+         href="https://www.quora.com/profile/Shubhika-Bebo?ch=3&oid=1093964343&share=4137b8f7&srid=uzKTTV&target_type=user"
+         target="_blank" rel="noopener noreferrer">
+        <span style="font-family:Georgia,serif;font-weight:900;">Q</span>
+        Quora Writing
+      </a>
+      <a class="btn btn-ghost" href="mailto:shubhika.agarwalcse2024@indoreinstitute.com">
+        &#9993; Email Me
+      </a>
+    </div>
+  </section>
+
+  <!-- CURRENTLY -->
+  <section class="sec" id="currently">
+    <div class="sec-hdr">
+      <span class="sec-num">// now</span>
+      <h2 class="sec-title">Currently</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="live-card">
+      <div class="live-top">
+        <div class="live-title">&#127891; 4-Day MLOps Training Program</div>
+        <span class="badge-live">&#9679; Live Now</span>
+      </div>
+      <div class="live-sub">Intensive Hands-on Training &bull; AI / ML / DL / NLP / MLOps</div>
+      <div class="live-body">
+        Currently attending a 4-day MLOps training with hands-on sessions covering AI, ML, DL, and NLP.
+        Part of the training involves working with coding agents &mdash;
+        <strong>Kiro</strong>, <strong>Antigravity</strong>, and <strong>Claude Code</strong> &mdash;
+        and using them together for practical implementation tasks.
+      </div>
+      <div class="tags">
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">NLP</span>
+        <span class="tag">MLOps</span>
+        <span class="tag">Kiro</span>
+        <span class="tag">Antigravity</span>
+        <span class="tag">Claude Code</span>
+        <span class="tag">Agentic AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="sec" id="education">
+    <div class="sec-hdr">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-timeline">
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-row">
+            <div>
+              <div class="edu-degree">Bachelor of Technology &mdash; Computer Science &amp; Engineering</div>
+              <div class="edu-school">Indore Institute of Science &amp; Technology (IIST), Indore</div>
+            </div>
+            <span class="badge b-purple">2024&ndash;2028 &bull; CGPA 8.3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-row">
+            <div>
+              <div class="edu-degree">Higher Secondary (Class XII) &mdash; PCM</div>
+              <div class="edu-school">John Milton Public School, Agra</div>
+            </div>
+            <span class="badge">2022&ndash;2024 &bull; 80%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-row">
+            <div>
+              <div class="edu-degree">High School (Class X)</div>
+              <div class="edu-school">St. Anthony&rsquo;s Junior College, Agra &bull; ICSE Board</div>
+            </div>
+            <span class="badge b-gold">2021&ndash;2022 &bull; 96%</span>
+          </div>
+          <div class="edu-note">
+            &#127979; Studied under the ICSE curriculum up to Class X, which provided a strong foundation in English
+            language and literature, analytical reasoning, and core sciences. Proficiency in English developed
+            through the rigorous ICSE framework &mdash; known for its emphasis on language skills,
+            comprehension, and expression &mdash; has remained a consistent strength throughout academic
+            and professional work.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERNSHIPS & TRAINING -->
+  <section class="sec" id="experience">
+    <div class="sec-hdr">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Internships &amp; Training</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="sec-desc">Hands-on industry experience and technical training programmes</p>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#129302; MLOps Training &mdash; AI, ML, DL, NLP &amp; Coding Agents</div>
+        <span class="badge badge-live" style="display:inline-flex;align-items:center;gap:5px;animation:none">&#9679; Ongoing</span>
+      </div>
+      <div class="card-sub">Intensive Training Programme &bull; Practical Implementation</div>
+      <div class="card-body">
+        A 4-day MLOps training with practical sessions on AI, ML, DL, and NLP.
+        Includes hands-on work with coding agents &mdash; Kiro, Antigravity, and Claude Code &mdash;
+        for building and testing intelligent systems.
+      </div>
+      <div class="tags">
+        <span class="tag">MLOps</span><span class="tag">Deep Learning</span><span class="tag">NLP</span>
+        <span class="tag">Kiro</span><span class="tag">Antigravity</span><span class="tag">Claude Code</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#127970; 7-Day Internship Program</div>
+        <span class="badge">Oct 2026</span>
+      </div>
+      <div class="card-sub">iBase Electrosoft LLP &bull; In association with MIT Art, Design &amp; Technology University, Pune (MITADT ACM-W Student Chapter)</div>
+      <div class="card-body">
+        A 7-day internship organised by iBase Electrosoft LLP in association with MIT Art, Design &amp; Technology University, Pune (MITADT ACM-W Student Chapter).
+      </div>
+      <div class="tags">
+        <span class="tag">Embedded Systems</span><span class="tag">IoT</span><span class="tag">Industry Training</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#128268; 5-Day IoT Internship Programme</div>
+        <span class="badge">2025</span>
+      </div>
+      <div class="card-sub">Hands-on IoT Hardware &amp; Sensor Training</div>
+      <div class="card-body">
+        A 5-day IoT internship with hands-on experience on various sensors and hardware devices using the ESP-32 DevKit.
+      </div>
+      <div class="tags">
+        <span class="tag">ESP-32 DevKit</span><span class="tag">Sensors</span><span class="tag">IoT Hardware</span>
+        <span class="tag">Firmware</span><span class="tag">Embedded C</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOPS, SEMINARS & EVENTS -->
+  <section class="sec" id="events">
+    <div class="sec-hdr">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Workshops, Seminars &amp; Events</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="sec-desc">Industrial visits, seminars, forums and networking events attended</p>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#127970; Cyber Infrastructure &mdash; Industrial Visit</div>
+        <span class="badge">Oct 2026</span>
+      </div>
+      <div class="card-sub">Industrial Visit &bull; Organised by IIST</div>
+      <div class="card-body">
+        An industrial visit organised by college that helped gain real-life experience and useful insights from industrial experts within the cyber and digital infrastructure domain.
+      </div>
+      <div class="tags"><span class="tag">Industrial Visit</span><span class="tag">Cyber Infrastructure</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#9728; AWS &amp; Agentic AI &mdash; Building Intelligent Systems with Kiro, MCP &amp; A2A</div>
+        <span class="badge">Nov 2026</span>
+      </div>
+      <div class="card-sub">Seminar &bull; Led by Mr. Suyog Mittal, Technology Professional &amp; AI Evangelist</div>
+      <div class="card-body">
+        A seminar conducted by college led by Mr. Suyog Mittal, Technology Professional &amp; AI Evangelist, covering AWS, Agentic AI, Kiro, MCP, and A2A.
+      </div>
+      <div class="tags">
+        <span class="tag">AWS</span><span class="tag">Agentic AI</span>
+        <span class="tag">Kiro</span><span class="tag">MCP</span><span class="tag">A2A</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#128200; Young Entrepreneurship Forum (YEF) 2025</div>
+        <span class="badge b-gold">2025</span>
+      </div>
+      <div class="card-sub">Entrepreneurship &bull; Innovation &bull; Networking</div>
+      <div class="card-body">
+        Attended the Young Entrepreneurship Forum (YEF) 2025.
+      </div>
+      <div class="tags"><span class="tag">Entrepreneurship</span><span class="tag">Innovation</span><span class="tag">Networking</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">&#128176; HEV Capital Connect</div>
+        <span class="badge b-pink">Event</span>
+      </div>
+      <div class="card-sub">Investor Networking &bull; Capital &amp; Venture</div>
+      <div class="card-body">
+        Attended the HEV Capital Connect.
+      </div>
+      <div class="tags"><span class="tag">Venture Capital</span><span class="tag">Startups</span><span class="tag">Networking</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS BUILT -->
+  <section class="sec" id="projects">
+    <div class="sec-hdr">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Projects Built</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="sec-desc">Completed and demonstrated projects across AI, IoT, and software domains</p>
+
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="p-icon">&#127981;</div>
+        <div class="p-name">AI-Assisted Credit &amp; Scheme Bridge Platform</div>
+        <div class="p-stack">Minor Project &bull; Python &bull; AI/ML &bull; Web</div>
+        <div class="p-desc">
+          An AI-assisted platform for bridging borrowers and lending institutions, with information on eligible government schemes and policies. (Minor Project)
+        </div>
+        <div class="p-tags">
+          <span class="tag">AI</span><span class="tag">FinTech</span><span class="tag">Web Platform</span><span class="tag">Minor Project</span>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="p-icon">&#129302;</div>
+        <div class="p-name">Amigoes &mdash; AI Chatbot &amp; Voice Assistant</div>
+        <div class="p-stack">IoT Workshop Final Project &bull; 2nd Year</div>
+        <div class="p-desc">
+          Developed as the final project for the IoT workshop conducted exclusively for 2nd-year students. An AI chatbot and voice assistant, built and demoed during the competition.
+        </div>
+        <div class="p-tags">
+          <span class="tag">AI</span><span class="tag">Voice Interface</span><span class="tag">IoT</span><span class="tag">Chatbot</span>
+        </div>
+      </div>
+
+      <div class="pcard" style="grid-column:span 2">
+        <div class="p-icon">&#9889;</div>
+        <div class="p-name">ELARA &mdash; AIoT-Based Grid Safety System</div>
+        <div class="p-stack">ESP32 &bull; Edge AI &bull; CT Sensors &bull; SSR &bull; LoRa &bull; GPS &bull; 2025</div>
+        <div class="p-desc">
+          Engineered an AIoT-based smart grid safety system integrating ESP32, electrical sensing, edge-AI fault detection, SSR-based phase isolation, and LoRa-GPS communication to prevent electrocution from high-impedance faults.
+        </div>
+        <div class="p-tags">
+          <span class="tag">ESP32</span><span class="tag">Edge AI</span><span class="tag">CT Sensors</span>
+          <span class="tag">SSR</span><span class="tag">LoRa</span><span class="tag">GPS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH & CAPSTONE -->
+  <section class="sec" id="research">
+    <div class="sec-hdr">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Research &amp; Capstone</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="sec-desc">Major research projects, capstone work, and innovative prototypes</p>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#9935; TRINETRA &mdash; AIoT Mine Safety &amp; Rescue System</div>
+        <span class="badge b-purple">2026 &bull; Capstone</span>
+      </div>
+      <div class="card-sub">ESP32 &bull; IoT &bull; LoRa &bull; AI/ML &bull; Embedded C/C++ &bull; Web Dashboard</div>
+      <div class="rcard-desc">
+        An AIoT-powered underground mine safety ecosystem integrating real-time worker monitoring, intelligent hazard detection, and remote-controlled robotic rescue for safer, faster emergency response.
+      </div>
+      <div class="tags">
+        <span class="tag">ESP32</span><span class="tag">LoRa</span><span class="tag">AI/ML</span>
+        <span class="tag">Embedded C/C++</span><span class="tag">Robotics</span><span class="tag">Safety Systems</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#128218; BODH &mdash; AI-Powered Universal Learning Companion</div>
+        <span class="badge b-wip">2026 &bull; In Progress</span>
+      </div>
+      <div class="card-sub">Python &bull; FastAPI &bull; LLM APIs &bull; Raspberry Pi &bull; ESP32 &bull; E-Paper &bull; SQLite</div>
+      <div class="rcard-desc">
+        Developing a multimodal AI tutor that combines tangible interaction, conversational learning, and adaptive assessment to detect conceptual gaps and personalise learning across subjects.
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LLM APIs</span>
+        <span class="tag">Raspberry Pi</span><span class="tag">Adaptive Learning</span><span class="tag">E-Paper</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#127754; Sabarmati Riverfront IoT Monitoring System</div>
+        <span class="badge">Research</span>
+      </div>
+      <div class="card-sub">IoT &bull; Water Quality Sensors &bull; pH, BOD, COD, Dissolved Oxygen</div>
+      <div class="rcard-desc">
+        IoT-based riverfront waste and water-quality monitoring solution using sensors to monitor parameters such as pH, BOD, COD, and dissolved oxygen, with monsoon-ready data collection support.
+      </div>
+      <div class="tags">
+        <span class="tag">IoT</span><span class="tag">pH Sensors</span><span class="tag">Water Quality</span><span class="tag">Environmental Tech</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#128300; Marine Microorganism Movable Microscope</div>
+        <span class="badge">Research</span>
+      </div>
+      <div class="card-sub">Portable Hardware &bull; Field Research &bull; Biological Imaging</div>
+      <div class="rcard-desc">
+        A portable, movable microscope system for observing and studying marine microorganisms, supporting field-based biological research.
+      </div>
+      <div class="tags">
+        <span class="tag">Portable Hardware</span><span class="tag">Marine Biology</span><span class="tag">Field Research</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#127981; Heritage Toys &mdash; SIH26225</div>
+        <span class="badge b-gold">SIH</span>
+      </div>
+      <div class="card-sub">Smart India Hackathon &bull; Cultural Technology &bull; Top 50 Finalist</div>
+      <div class="rcard-desc">
+        A technology-oriented approach to preserving and promoting traditional Indian heritage toys, focusing on their cultural value and accessibility.
+      </div>
+      <div class="tags">
+        <span class="tag">SIH</span><span class="tag">Cultural Tech</span><span class="tag">Heritage</span><span class="tag">Top 50</span>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rcard-name">&#10084; Health Companion Wristband</div>
+        <span class="badge b-pink">Wearable</span>
+      </div>
+      <div class="card-sub">Wearable Health Tech &bull; IoT &bull; Alerts</div>
+      <div class="rcard-desc">
+        A wearable health-monitoring solution designed to track health and activity parameters and provide timely alerts to users.
+      </div>
+      <div class="tags">
+        <span class="tag">Wearable</span><span class="tag">Health Tech</span><span class="tag">IoT</span><span class="tag">Alerts</span>
+      </div>
+    </div>
+
+    <div class="rcard" style="margin-bottom:0">
+      <div class="rcard-top">
+        <div class="rcard-name">&#9728; NER Solar Cold Storage</div>
+        <span class="badge">Sustainable Tech</span>
+      </div>
+      <div class="card-sub">Solar Energy &bull; Cold Chain &bull; North Eastern Region, India</div>
+      <div class="rcard-desc">
+        A solar-powered cold-storage solution for the North Eastern Region (NER), aimed at preserving agricultural produce and reducing post-harvest losses in areas with limited electricity.
+      </div>
+      <div class="tags">
+        <span class="tag">Solar</span><span class="tag">Cold Storage</span><span class="tag">NER</span><span class="tag">AgriTech</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec" id="skills">
+    <div class="sec-hdr">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Technical Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="sk-card"><div class="sk-ic">&#9881;</div><div><div class="sk-name">C / C++</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#9749;</div><div><div class="sk-name">Java</div><div class="sk-level">beginner</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#128013;</div><div><div class="sk-name">Python</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#128225;</div><div><div class="sk-name">IoT</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#127381;</div><div><div class="sk-name">MLOps</div><div class="sk-level">beginner</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#128172;</div><div><div class="sk-name">NLP</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#129302;</div><div><div class="sk-name">Agentic AI</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#128268;</div><div><div class="sk-name">LoRa</div><div class="sk-level">&nbsp;</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#9729;</div><div><div class="sk-name">AWS</div><div class="sk-level">&nbsp;</div></div></div>
+    </div>
+
+    <div style="margin-top:24px">
+      <p class="sec-desc" style="margin-bottom:12px">// spoken languages</p>
+      <div class="skill-grid">
+        <div class="sk-card"><div class="sk-ic">&#127470;&#127475;</div><div><div class="sk-name">Hindi</div><div class="sk-level">native</div></div></div>
+        <div class="sk-card"><div class="sk-ic">&#127468;&#127463;</div><div><div class="sk-name">English</div><div class="sk-level">professional &bull; ICSE</div></div></div>
+        <div class="sk-card"><div class="sk-ic">&#127471;&#127477;</div><div><div class="sk-name">Japanese</div><div class="sk-level">beginner</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="sec" id="certifications">
+    <div class="sec-hdr">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title">Certifications</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="sec-desc">4 Cisco certifications &bull; Networking Academy</p>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-ic">&#128013;</div><div><div class="cert-name">Python Essentials 1</div><div class="cert-org">Cisco &bull; Networking Academy</div></div></div>
+      <div class="cert-card"><div class="cert-ic">&#128013;</div><div><div class="cert-name">Python Essentials 2</div><div class="cert-org">Cisco &bull; Networking Academy</div></div></div>
+      <div class="cert-card"><div class="cert-ic">&#129504;</div><div><div class="cert-name">Introduction to Modern AI</div><div class="cert-org">Cisco &bull; Networking Academy</div></div></div>
+      <div class="cert-card"><div class="cert-ic">&#127760;</div><div><div class="cert-name">Networking Basics</div><div class="cert-org">Cisco &bull; Networking Academy</div></div></div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="sec" id="achievements">
+    <div class="sec-hdr">
+      <span class="sec-num">08</span>
+      <h2 class="sec-title">Achievements &amp; Activities</h2>
+      <div class="sec-line"></div>
+    </div>
+    <ul class="ach-list">
+      <li class="ach-item">
+        <span class="ach-ic">&#129352;</span>
+        <div class="ach-txt">
+          <strong>2nd Runner-up &mdash; IISF 2025</strong>
+          Indian International Science Festival &bull; S&amp;T Viksit Bharat 24-Hour Hackathon
+        </div>
+      </li>
+      <li class="ach-item">
+        <span class="ach-ic">&#9889;</span>
+        <div class="ach-txt">
+          <strong>IEEE Member &mdash; College Campus Female Representative</strong>
+          College campus female member representing the college at the IEEE student chapter.
+        </div>
+      </li>
+      <li class="ach-item">
+        <span class="ach-ic">&#127942;</span>
+        <div class="ach-txt">
+          <strong>SIH &mdash; Top 50 Finalist &bull; Team Leader</strong>
+          Served as team leader in the presentation and management of the SIH project (Heritage Toys &mdash; SIH26225) at the college level and for the final submission. Selected in the top 50 for the finale.
+        </div>
+      </li>
+      <li class="ach-item">
+        <span class="ach-ic">&#9997;</span>
+        <div class="ach-txt">
+          <strong>Heartfulness Essay Writing Competition</strong>
+          Participated in the nationwide Heartfulness essay writing competition in the adult category (18&ndash;25 years).
+        </div>
+      </li>
+      <li class="ach-item">
+        <span class="ach-ic">&#128268;</span>
+        <div class="ach-txt">
+          <strong>IoT Workshop &amp; Competition &mdash; Amigoes</strong>
+          Participated in the IoT workshop conducted exclusively for 2nd-year students and developed Amigoes, an AI chatbot &amp; voice assistant, as the final competition project.
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- WRITING -->
+  <section class="sec" id="writing">
+    <div class="sec-hdr">
+      <span class="sec-num">09</span>
+      <h2 class="sec-title">Writing on Quora</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="q-banner">
+      <div class="q-inner">
+        <div class="q-text">
+          <h3>Shubhika Agarwal &mdash; Quora Writer</h3>
+          <p>
+            I write articles on Quora from time to time. I like to post content that is useful to people &mdash;
+            whether that is answering questions, sharing what I know, or writing about things that
+            I think matter. You can find my profile and answers at the link below.
+          </p>
+          <div style="margin-top:16px">
+            <a class="btn btn-qr"
+               href="https://www.quora.com/profile/Shubhika-Bebo?ch=3&oid=1093964343&share=4137b8f7&srid=uzKTTV&target_type=user"
+               target="_blank" rel="noopener noreferrer">
+              <span style="font-family:Georgia,serif;font-weight:900;">Q</span>
+              Visit Quora Profile
+            </a>
+          </div>
+        </div>
+        <div class="q-big">Q</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section class="sec" id="hobbies">
+    <div class="sec-hdr">
+      <span class="sec-num">10</span>
+      <h2 class="sec-title">Hobbies</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skill-grid">
+      <div class="sk-card"><div class="sk-ic">&#127859;</div><div><div class="sk-name">Cooking</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#9997;</div><div><div class="sk-name">Writing</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#127758;</div><div><div class="sk-name">Exploring</div></div></div>
+      <div class="sk-card"><div class="sk-ic">&#128218;</div><div><div class="sk-name">Reading</div></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="sec-hdr">
+      <span class="sec-num">11</span>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="con-grid">
+      <a class="con-card em" href="mailto:shubhika.agarwalcse2024@indoreinstitute.com">
+        <span class="con-ic">&#9993;</span>
+        <div><div class="con-lbl">Email</div><div class="con-val">shubhika.agarwalcse2024@indoreinstitute.com</div></div>
+      </a>
+      <a class="con-card ph" href="tel:+919675249252">
+        <span class="con-ic">&#128242;</span>
+        <div><div class="con-lbl">Phone</div><div class="con-val">+91 96752 49252</div></div>
+      </a>
+      <a class="con-card li"
+         href="https://www.linkedin.com/in/shubhika-agarwal-532460375"
+         target="_blank" rel="noopener noreferrer">
+        <span class="con-ic">&#128188;</span>
+        <div><div class="con-lbl">LinkedIn</div><div class="con-val">shubhika-agarwal-532460375</div></div>
+      </a>
+      <a class="con-card qr"
+         href="https://www.quora.com/profile/Shubhika-Bebo?ch=3&oid=1093964343&share=4137b8f7&srid=uzKTTV&target_type=user"
+         target="_blank" rel="noopener noreferrer">
+        <span class="con-ic">&#9997;</span>
+        <div><div class="con-lbl">Quora (Writer)</div><div class="con-val">Shubhika-Bebo</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Shubhika Agarwal &nbsp;&bull;&nbsp; <span>IIST Indore</span> &nbsp;&bull;&nbsp; B.Tech CSE 2024&ndash;2028</p>
+    <p style="margin-top:6px;opacity:0.5">Built with HTML &amp; CSS &bull; No frameworks &bull; Minimal &bull; Professional</p>
+  </footer>
+
+</main>
+</div>
+
+<script>
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id], div.hero');
+const navLinks = document.querySelectorAll('.sb-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
